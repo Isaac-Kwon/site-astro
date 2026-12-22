@@ -2,6 +2,8 @@
 import { SITE, NAV, AUTHOR } from '../consts';
 import AuthorProfile from '../components/AuthorProfile.astro';
 import Search from '../components/Search.astro';
+// Self-hosted; browsers download only the character subsets a page uses.
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 
 interface Props {

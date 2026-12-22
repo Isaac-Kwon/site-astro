@@ -1,10 +1,40 @@
 ---
-// Front page: like the Jekyll site, only the welcome text (no post list).
+// Front page: who I am and what I am working on. Edit the lists as things change.
 import Base from '../layouts/Base.astro';
+import { AUTHOR } from '../consts';
 ---
 
 <Base>
-  <main>
-    <h1>Welcome to Minjae Isaac Kwon's Webpage!</h1>
+  <main class="prose">
+    <h1>{AUTHOR.name}</h1>
+    <p>
+      I'm a Ph.D. student in physics at the University of Turin, working on the DarkSide experiment,
+      a direct dark-matter search using a liquid-argon time projection chamber at the Laboratori
+      Nazionali del Gran Sasso (LNGS). My research topic is frontier readout technologies for liquid
+      detectors.
+    </p>
+
+    <h2>Now</h2>
+    <ul>
+      <li><strong>DarkSide</strong>: readout technologies for liquid detectors</li>
+      <li><strong>Quark Matter 2027</strong> (Jeju): Local Organizing Committee</li>
+      <li>
+        <a href="https://getindico.io">Indico</a> and{' '}
+        <a href="https://inveniordm.docs.cern.ch">InvenioRDM</a>: Korean translation
+      </li>
+    </ul>
+
+    <h2>Before</h2>
+    <ul>
+      <li>
+        <strong>CMS</strong> and the <strong>ePIC Barrel Imaging Calorimeter</strong>, University of Seoul
+      </li>
+      <li><strong>ALICE</strong>, Pusan National University</li>
+    </ul>
+
+    <p>
+      More: <a href="/about/">About</a> · <a href="/projects/">Projects</a> ·{' '}
+      <a href="/assets/files/MKWON_CV.pdf">CV</a>
+    </p>
   </main>
 </Base>
