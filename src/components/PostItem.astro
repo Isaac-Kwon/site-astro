@@ -1,15 +1,19 @@
 ---
-// One line in a post list: date and title.
+// Post list entry: title, date and (optionally) a short summary.
 import { postUrl, postDate, formatDate, type Post } from '../lib/posts';
+import { excerpt } from '../lib/excerpt';
 
 interface Props {
   post: Post;
+  summary?: boolean;
 }
-const { post } = Astro.props;
+const { post, summary = false } = Astro.props;
 const date = formatDate(postDate(post));
+const text = summary && (post.data.description ?? post.data.excerpt ?? excerpt(post.body, 120));
 ---
 
 <li>
-  <time datetime={date}>{date}</time>
   <a href={postUrl(post)}>{post.data.title}</a>
+  <time datetime={date}>{date}</time>
+  {text && <p>{text}</p>}
 </li>

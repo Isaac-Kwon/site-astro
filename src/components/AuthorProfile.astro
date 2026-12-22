@@ -2,12 +2,13 @@
 import { AUTHOR } from '../consts';
 ---
 
-<section class="author-profile" aria-label="Author">
-  <img src={AUTHOR.avatar} alt={AUTHOR.name} width="120" height="120" />
+<aside class="author-profile" aria-label="Author">
+  <img src={AUTHOR.avatar} alt={AUTHOR.name} width="160" height="160" />
   <div>
+    <p class="author-name">{AUTHOR.name}</p>
     <p>{AUTHOR.bio}<br />{AUTHOR.location}</p>
     <ul>
       {AUTHOR.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
     </ul>
   </div>
-</section>
+</aside>

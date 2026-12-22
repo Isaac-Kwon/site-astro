@@ -11,8 +11,8 @@ const posts = await getPosts();
   <main>
     <h1>Posts</h1>
     <p><a href="/categories/">카테고리로 보기</a> · <a href="/tags/">태그로 보기</a></p>
-    <ul class="post-list">
-      {posts.map((p) => <PostItem post={p} />)}
+    <ul class="post-list post-list-full">
+      {posts.map((p) => <PostItem post={p} summary />)}
     </ul>
   </main>
 </Base>
