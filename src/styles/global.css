@@ -201,16 +201,10 @@ h4 {
   padding: 3.5rem 0 4.5rem;
 }
 .landing-intro h1 {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: clamp(2rem, 6vw, 3.25rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
-}
-.landing-intro p {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-  line-height: 1.6;
 }
 .landing-intro img {
   flex: none;
