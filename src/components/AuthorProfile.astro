@@ -1,19 +1,13 @@
 ---
-import Icon from './Icon.astro';
 import { AUTHOR } from '../consts';
 ---
 
-<aside class="author-profile card" aria-label="Author">
-  <img class="author-avatar" src={AUTHOR.avatar} alt={AUTHOR.name} width="240" height="240" />
-  <div class="author-text">
-    <h3 class="author-name">{AUTHOR.name}</h3>
-    <p class="author-bio">{AUTHOR.bio}</p>
-  </div>
-  <details class="author-links" open>
-    <summary>Follow</summary>
+<section class="author-profile" aria-label="Author">
+  <img src={AUTHOR.avatar} alt={AUTHOR.name} width="120" height="120" />
+  <div>
+    <p>{AUTHOR.bio}<br />{AUTHOR.location}</p>
     <ul>
-      <li class="author-location"><Icon name="pin" size={15} /> {AUTHOR.location}</li>
       {AUTHOR.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
     </ul>
-  </details>
-</aside>
+  </div>
+</section>

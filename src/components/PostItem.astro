@@ -1,0 +1,15 @@
+---
+// One line in a post list: date and title.
+import { postUrl, postDate, formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const date = formatDate(postDate(post));
+---
+
+<li>
+  <time datetime={date}>{date}</time>
+  <a href={postUrl(post)}>{post.data.title}</a>
+</li>

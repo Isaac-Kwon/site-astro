@@ -1,75 +1,18 @@
 ---
-// Blog-style post list: one card per post (date, category, summary, tags),
-// newest first, with category pills that filter the list.
+// All posts, newest first.
 import Base from '../../layouts/Base.astro';
-import AuthorProfile from '../../components/AuthorProfile.astro';
-import Icon from '../../components/Icon.astro';
-import PostCard from '../../components/PostCard.astro';
-import { getPosts, postCategories } from '../../lib/posts';
-import { groupPosts } from '../../lib/taxonomy';
-import { taxonomySlug } from '../../lib/taxonomy';
+import PostItem from '../../components/PostItem.astro';
+import { getPosts } from '../../lib/posts';
 
 const posts = await getPosts();
-const categories = await groupPosts('categories');
-const uncategorized = posts.filter((p) => postCategories(p).length === 0).length;
 ---
 
 <Base title="Posts">
-  <div class="layout-sidebar">
-    <AuthorProfile />
-    <main class="archive">
-      <nav class="pill-bar card" aria-label="카테고리 필터">
-        <button class="pill is-active" type="button" data-filter="" aria-label="전체" aria-pressed="true">
-          <Icon name="home" size={16} />
-          <span class="pill-count">{posts.length}</span>
-        </button>
-        {
-          categories.map((c) => (
-            <button class="pill" type="button" data-filter={c.slug} aria-pressed="false">
-              {c.name}
-              <span class="pill-count">{c.posts.length}</span>
-            </button>
-          ))
-        }
-        {
-          uncategorized > 0 && (
-            <button class="pill" type="button" data-filter="-" aria-pressed="false">
-              etc.
-              <span class="pill-count">{uncategorized}</span>
-            </button>
-          )
-        }
-      </nav>
-      <section class="card intro">
-        <h1 class="archive-title">Posts</h1>
-        <p>태그로 보기 (View with Tag) : <a href="/tags/">Link</a></p>
-      </section>
-      <ul class="post-cards post-list">
-        {
-          posts.map((p) => {
-            const cats = postCategories(p).map(taxonomySlug);
-            return <PostCard post={p} data-cats={cats.length ? cats.join(' ') : '-'} />;
-          })
-        }
-      </ul>
-    </main>
-  </div>
+  <main>
+    <h1>Posts</h1>
+    <p><a href="/categories/">카테고리로 보기</a> · <a href="/tags/">태그로 보기</a></p>
+    <ul class="post-list">
+      {posts.map((p) => <PostItem post={p} />)}
+    </ul>
+  </main>
 </Base>
-
-<script>
-  const pills = document.querySelectorAll<HTMLButtonElement>('.pill-bar .pill');
-  const items = document.querySelectorAll<HTMLLIElement>('.post-list > li');
-  pills.forEach((pill) =>
-    pill.addEventListener('click', () => {
-      const f = pill.dataset.filter ?? '';
-      pills.forEach((p) => {
-        const on = p === pill;
-        p.classList.toggle('is-active', on);
-        p.setAttribute('aria-pressed', String(on));
-      });
-      items.forEach((li) => {
-        li.hidden = f !== '' && !(li.dataset.cats ?? '').split(' ').includes(f);
-      });
-    }),
-  );
-</script>

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import AuthorProfile from './AuthorProfile.astro';
-import PostCard from './PostCard.astro';
+import PostItem from './PostItem.astro';
 import { groupPosts } from '../lib/taxonomy';
 
 interface Props {
@@ -13,38 +12,35 @@ const groups = await groupPosts(kind);
 ---
 
 <Base title={title}>
-  <div class="layout-sidebar" id="page-top">
-    <AuthorProfile />
-    <main class="archive">
-      <section class="card intro">
-        <h1 class="archive-title">{title}</h1>
-        <ul class="taxonomy-index">
-          {
-            groups.map((g) => (
-              <li>
-                <a class="tag tag-plain" href={`#${g.slug}`}>
-                  <strong>{g.name}</strong> <span class="taxonomy-count">{g.posts.length}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-      {
-        groups.map((g) => (
-          <section id={g.slug} class="taxonomy-group">
-            <h2 class="section-label">{g.name}</h2>
-            <ul class="post-cards">
-              {g.posts.map((p) => (
-                <PostCard post={p} variant="simple" />
-              ))}
-            </ul>
-            <a class="back-to-top" href="#page-top">
-              Back to top ↑
-            </a>
-          </section>
-        ))
-      }
-    </main>
-  </div>
+  <main id="page-top">
+    <section>
+      <h1 class="archive-title">{title}</h1>
+      <ul class="taxonomy-index">
+        {
+          groups.map((g) => (
+            <li>
+              <a href={`#${g.slug}`}>
+                {g.name} <span class="taxonomy-count">{g.posts.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    {
+      groups.map((g) => (
+        <section id={g.slug} class="taxonomy-group">
+          <h2 class="section-label">{g.name}</h2>
+          <ul class="post-list">
+            {g.posts.map((p) => (
+              <PostItem post={p} />
+            ))}
+          </ul>
+          <a class="back-to-top" href="#page-top">
+            Back to top ↑
+          </a>
+        </section>
+      ))
+    }
+  </main>
 </Base>

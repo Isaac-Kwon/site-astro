@@ -1,13 +1,12 @@
 ---
 // Site search (Pagefind). The index is built after `astro build` by
 // `pagefind --site dist`; the UI is only downloaded when the dialog opens.
-import Icon from './Icon.astro';
 ---
 
-<dialog class="search-dialog card" aria-label="검색">
+<dialog class="search-dialog" aria-label="검색">
   <div class="search-head">
     <span class="search-title">검색</span>
-    <button class="search-close" type="button" aria-label="닫기"><Icon name="close" /></button>
+    <button class="text-btn search-close" type="button">닫기</button>
   </div>
   <div id="site-search" class="search-body"></div>
 </dialog>
