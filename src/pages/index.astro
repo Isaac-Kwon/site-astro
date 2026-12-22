@@ -1,40 +1,37 @@
 ---
-// Front page: who I am and what I am working on. Edit the lists as things change.
+// Landing page: a one-line introduction and the ways into the site.
+// Career details belong on About and Projects, not here.
 import Base from '../layouts/Base.astro';
 import { AUTHOR } from '../consts';
+
+const sections = [
+  { title: 'Posts', url: '/posts/', text: '실험, 통계, 컴퓨터를 쓰다가 알게 된 것들을 적어둔 글' },
+  { title: 'Projects', url: '/projects/', text: '참여한 실험과 직접 만든 프로그램' },
+  { title: 'GPLAB', url: '/gplab/', text: '일반물리학실험 수업을 위한 측정, 분석, 보고서 안내' },
+  { title: 'About', url: '/about/', text: '소개와 이력, 연락처' },
+];
 ---
 
-<Base>
-  <main class="prose">
-    <h1>{AUTHOR.name}</h1>
-    <p>
-      I'm a Ph.D. student in physics at the University of Turin, working on the DarkSide experiment,
-      a direct dark-matter search using a liquid-argon time projection chamber at the Laboratori
-      Nazionali del Gran Sasso (LNGS). My research topic is frontier readout technologies for liquid
-      detectors.
-    </p>
-
-    <h2>Now</h2>
-    <ul>
-      <li><strong>DarkSide</strong>: readout technologies for liquid detectors</li>
-      <li><strong>Quark Matter 2027</strong> (Jeju): Local Organizing Committee</li>
-      <li>
-        <a href="https://getindico.io">Indico</a> and{' '}
-        <a href="https://inveniordm.docs.cern.ch">InvenioRDM</a>: Korean translation
-      </li>
+<Base sidebar={false}>
+  <main class="landing">
+    <section class="landing-intro">
+      <div>
+        <h1>{AUTHOR.name}</h1>
+        <p>입자를 보는 검출기를 연구하고,<br />그러면서 배운 것을 기록합니다.</p>
+      </div>
+      <img src={AUTHOR.avatar} alt="" width="200" height="200" />
+    </section>
+    <ul class="landing-links">
+      {
+        sections.map((s) => (
+          <li>
+            <a href={s.url}>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </a>
+          </li>
+        ))
+      }
     </ul>
-
-    <h2>Before</h2>
-    <ul>
-      <li>
-        <strong>CMS</strong> and the <strong>ePIC Barrel Imaging Calorimeter</strong>, University of Seoul
-      </li>
-      <li><strong>ALICE</strong>, Pusan National University</li>
-    </ul>
-
-    <p>
-      More: <a href="/about/">About</a> · <a href="/projects/">Projects</a> ·{' '}
-      <a href="/assets/files/MKWON_CV.pdf">CV</a>
-    </p>
   </main>
 </Base>

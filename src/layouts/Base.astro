@@ -13,6 +13,8 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  /** Author profile beside the content (off on the landing page). */
+  sidebar?: boolean;
 }
 
 const {
@@ -22,6 +24,7 @@ const {
   publishedTime,
   modifiedTime,
   noindex = false,
+  sidebar = true,
 } = Astro.props;
 const fullTitle = title ? `${title} ${SITE.titleSeparator} ${SITE.title}` : SITE.title;
 // Preview deploys live under a sub-path: keep them out of search results and
@@ -102,11 +105,11 @@ const current = pathname;
       </div>
       </div>
     </header>
-    <div class="layout">
+    <div class:list={['layout', { 'layout-wide': !sidebar }]}>
       <div id="main" class="content">
         <slot />
       </div>
-      <AuthorProfile />
+      {sidebar && <AuthorProfile />}
     </div>
     <footer class="site-footer">
       <ul class="footer-links">
