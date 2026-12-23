@@ -602,3 +602,145 @@ details.expand > summary {
   --pagefind-ui-font: var(--font);
   --pagefind-ui-scale: 0.85;
 }
+
+/* ---------- Online books ---------- */
+.book {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 46rem);
+  gap: 3.5rem;
+  align-items: start;
+}
+.book-cover {
+  grid-template-columns: minmax(0, 46rem);
+}
+.book-subtitle {
+  margin: -0.75rem 0 2rem;
+  color: var(--muted);
+}
+.book-nav {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.book-name {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.book-fold {
+  display: none;
+}
+.book-contents ol,
+.book-sections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.book-contents li,
+.book-sections li {
+  margin-top: 0.4rem;
+}
+.book-contents ol ol {
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+}
+.book-part {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.book-pending {
+  color: var(--muted);
+}
+.book-contents a[aria-current='page'] {
+  color: var(--text);
+  font-weight: 700;
+}
+.book-sections {
+  margin-top: 1.5rem;
+}
+.book-pager {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.book-page .prose em {
+  font-style: normal;
+  font-weight: 700;
+}
+.book-page .prose li > p {
+  margin: 0.35rem 0;
+}
+.book-page dt {
+  font-weight: 700;
+}
+.book-page dt p,
+.book-page dd p,
+.book-page figcaption p {
+  margin: 0;
+}
+.book-page dd {
+  margin: 0 0 0.9rem;
+}
+.book-page figure {
+  margin: 2rem 0;
+}
+.book-page figure img {
+  display: block;
+  width: auto;
+  margin: 0 auto 0.75rem;
+}
+.book-page figure table {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.75rem auto 0;
+  font-variant-numeric: tabular-nums;
+}
+.book-page figure :is(th, td) {
+  white-space: nowrap;
+}
+/* The generated "Footnotes" heading: a rule is enough. */
+.book-page .footnotes {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.book-page .footnotes h2 {
+  display: none;
+}
+/* Figures are black line art on a transparent background. */
+:root[data-theme='dark'] .book-page figure img {
+  filter: invert(0.87) hue-rotate(180deg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .book-page figure img {
+    filter: invert(0.87) hue-rotate(180deg);
+  }
+}
+@media (max-width: 860px) {
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .book-nav {
+    position: static;
+    max-height: none;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .book-side {
+    display: none;
+  }
+  .book-page figure table {
+    font-size: 0.8rem;
+  }
+  .book-page figure :is(th, td) {
+    padding: 0.35rem 0.5rem;
+  }
+  .book-fold {
+    display: block;
+    margin-top: 0.25rem;
+  }
+}

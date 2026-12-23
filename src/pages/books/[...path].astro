@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BookContents from '../../components/BookContents.astro';
+import { bookUrl, getBooks, numberLabel, type Book, type BookPage } from '../../lib/books';
+import { excerpt } from '../../lib/excerpt';
+
+// /books/<slug>/ is the contents page, /books/<slug>/1-3/ is section 1.3.
+export async function getStaticPaths() {
+  return (await getBooks()).flatMap((book) => [
+    { params: { path: book.slug }, props: { book, page: undefined } },
+    ...book.pages.map((page) => ({ params: { path: page.id }, props: { book, page } })),
+  ]);
+}
+
+const { book, page } = Astro.props as { book: Book; page?: BookPage };
+const Content = page && (await render(page)).Content;
+const number = page?.data.number;
+const chapter =
+  number && !number.includes('.')
+    ? book.parts.flatMap((p) => p.chapters).find((c) => c.number === number)
+    : undefined;
+const i = page ? book.pages.indexOf(page) : -1;
+const previous = i > 0 ? book.pages[i - 1] : undefined;
+const next = book.pages[i + 1];
+const label = (p: BookPage) => `${numberLabel(p.data.number)} ${p.data.title}`;
+---
+
+<Base
+  title={page ? `${label(page)} - ${book.title}` : book.title}
+  description={page ? excerpt(page.body) : book.subtitle}
+  sidebar={false}
+>
+  <div class:list={['book', { 'book-cover': !page }]}>
+    {
+      page && (
+        <nav class="book-nav" aria-label="차례">
+          <a class="book-name" href={bookUrl(book.slug)}>
+            {book.title}
+          </a>
+          {/* Folded on narrow screens only; plain HTML, no script. */}
+          <details class="book-fold">
+            <summary>차례</summary>
+            <BookContents book={book} current={number} />
+          </details>
+          <div class="book-side">
+            <BookContents book={book} current={number} />
+          </div>
+        </nav>
+      )
+    }
+    <article class="book-page" data-pagefind-body={page ? true : undefined}>
+      {
+        page && Content ? (
+          <>
+            <h1>{label(page)}</h1>
+            <div class="prose">
+              <Content />
+            </div>
+            {chapter && (
+              <ol class="book-sections">
+                {chapter.sections.map((s) => (
+                  <li>
+                    <a href={bookUrl(book.slug, s.number)}>
+                      {s.number} {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </>
+        ) : (
+          <>
+            <h1>{book.title}</h1>
+            <p class="book-subtitle">{book.subtitle}</p>
+            <BookContents book={book} />
+          </>
+        )
+      }
+      {
+        page && (
+          <nav class="pager book-pager" aria-label="이전, 다음 쪽" data-pagefind-ignore="all">
+            <a class="pager-link" href={previous ? bookUrl(book.slug, previous.data.number) : bookUrl(book.slug)}>
+              <span class="pager-label">← 이전</span>
+              {previous ? label(previous) : '차례'}
+            </a>
+            {next && (
+              <a class="pager-link pager-next" href={bookUrl(book.slug, next.data.number)}>
+                <span class="pager-label">다음 →</span>
+                {label(next)}
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+  </div>
+</Base>

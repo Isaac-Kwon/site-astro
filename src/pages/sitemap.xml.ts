@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { getPosts, postUrl, postDate, formatDate } from '../lib/posts';
 import { getPages } from '../lib/pages';
+import { bookUrls } from '../lib/books';
 
 // Served at /sitemap.xml, the address registered in Search Console for the
 // Jekyll site. Static pages are discovered from src/pages at build time.
@@ -32,6 +33,7 @@ export async function GET(context: APIContext) {
     ...(await getPages())
       .filter((p) => p.data.sitemap)
       .map((p) => ({ loc: new URL(p.data.permalink, site).href, lastmod: undefined })),
+    ...(await bookUrls()).map((u) => ({ loc: new URL(u, site).href, lastmod: undefined })),
     ...staticPageUrls().map((u) => ({ loc: new URL(u, site).href, lastmod: undefined })),
   ];
   const body =

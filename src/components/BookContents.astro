@@ -1,0 +1,48 @@
+---
+import { bookUrl, numberLabel, type Book } from '../lib/books';
+
+interface Props {
+  book: Book;
+  /** Number of the page being read; its chapter is unfolded. Omit to unfold every chapter that has pages. */
+  current?: string;
+}
+const { book, current } = Astro.props;
+const ready = new Set(book.pages.map((p) => p.data.number));
+const openChapter = current?.split('.')[0];
+---
+
+<div class="book-contents">
+  {
+    book.parts.map((part) => (
+      <>
+        <p class="book-part">{part.title}</p>
+        <ol>
+          {part.chapters.map((c) => (
+            <li>
+              {ready.has(c.number) ? (
+                <a href={bookUrl(book.slug, c.number)} aria-current={c.number === current ? 'page' : undefined}>
+                  {numberLabel(c.number)} {c.title}
+                </a>
+              ) : (
+                <span class="book-pending">
+                  {numberLabel(c.number)} {c.title}
+                </span>
+              )}
+              {ready.has(c.number) && (openChapter === undefined || openChapter === c.number) && (
+                <ol>
+                  {c.sections.map((s) => (
+                    <li>
+                      <a href={bookUrl(book.slug, s.number)} aria-current={s.number === current ? 'page' : undefined}>
+                        {s.number} {s.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </>
+    ))
+  }
+</div>

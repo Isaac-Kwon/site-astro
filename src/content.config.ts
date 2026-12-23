@@ -50,4 +50,15 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, pages };
+// Online books, one directory per book, written by scripts/book/convert.py.
+// "computational-physics/1-3" is section 1.3; book.json holds the full contents.
+const books = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/books',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({ title: z.string(), number: z.string() }),
+});
+
+export const collections = { posts, pages, books };
