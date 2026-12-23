@@ -1,7 +1,7 @@
 ---
-// Landing page: name and the services I run (SERVICES in consts.ts).
+// Landing page: name and photo only, for now.
 import Base from '../layouts/Base.astro';
-import { AUTHOR, SERVICES } from '../consts';
+import { AUTHOR } from '../consts';
 ---
 
 <Base sidebar={false}>
@@ -10,17 +10,5 @@ import { AUTHOR, SERVICES } from '../consts';
       <h1>{AUTHOR.name}</h1>
       <img src={AUTHOR.avatar} alt="" width="200" height="200" />
     </section>
-    <ul class="landing-links">
-      {
-        SERVICES.map((s) => (
-          <li>
-            <a href={s.url}>
-              <h2>{s.name}</h2>
-              <p>{s.text}</p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </main>
 </Base>
